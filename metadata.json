@@ -1,0 +1,6 @@
+{
+  "name": "پهلوان پرتاب",
+  "description": "بازی هایپرکژوال پرتاب و پرش ایرانی در تخت جمشید و دنیاهای باستانی",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>پهلوان پرتاب | Pahlevan Launch</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app-shell">
+    <!-- Main Fullscreen Game Canvas -->
+    <canvas id="game-canvas"></canvas>
+
+    <!-- A) SPLASH SCREEN -->
+    <div id="screen-splash" class="screen active">
+      <div class="splash-card">
+        <div class="faravahar-logo" aria-hidden="true">
+          <svg viewBox="0 0 180 100" class="faravahar-svg">
+            <g class="wing-left">
+              <path d="M84 52 C55 48, 22 28, 10 18 C22 36, 40 48, 80 58 Z" fill="#F2B134"/>
+              <path d="M82 58 C56 58, 30 46, 18 38 C32 52, 50 62, 78 64 Z" fill="#1FB5A8"/>
+            </g>
+            <g class="wing-right">
+              <path d="M96 52 C125 48, 158 28, 170 18 C158 36, 140 48, 100 58 Z" fill="#F2B134"/>
+              <path d="M98 58 C124 58, 150 46, 162 38 C148 52, 130 62, 102 64 Z" fill="#1FB5A8"/>
+            </g>
+            <circle cx="90" cy="54" r="18" fill="#1E2A5A" stroke="#F2B134" stroke-width="5"/>
+            <circle cx="90" cy="54" r="8" fill="#F2B134"/>
+          </svg>
+        </div>
+        <h1 class="splash-title">پهلوان پرتاب</h1>
+        <p class="splash-sub">Pahlevan Launch</p>
+        <div class="splash-bar-wrap"><div id="splash-bar" class="splash-bar"></div></div>
+        <p class="splash-credit">ساخته شده با عشق ❤️ | الهام‌گرفته از ایران باستان</p>
+      </div>
+    </div>
+
+    <!-- B) ONBOARDING OVERLAY (3-Step Interactive Tutorial) -->
+    <div id="screen-onboarding" class="screen overlay-dark">
+      <div class="modal-card tutorial-card">
+        <div class="tutorial-step-badge" id="tut-step-badge">۱ از ۳</div>
+        <div class="tutorial-art" id="tut-art">🏹</div>
+        <h2 id="tut-title">بکش و پرتاب کن!</h2>
+        <p id="tut-desc">پهلوان را روی منجنیق به عقب بکش و رها کن تا در آسمان تخت جمشید پرواز کند.</p>
+        <div class="tutorial-actions">
+          <button id="btn-tut-next" class="btn-primary">بعدی</button>
+          <button id="btn-tut-skip" class="btn-ghost">رد کردن آموزش</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- C) MAIN MENU / DASHBOARD -->
+    <div id="screen-menu" class="screen menu-layer">
+      <header class="top-bar safe-top">
+        <div class="currency-group">
+          <button class="currency-pill" id="btn-top-daric" type="button">
+            <span class="coin-dot">🪙</span>
+            <span id="hud-darics">0</span>
+            <span class="plus-badge">+</span>
+          </button>
+          <button class="currency-pill gem" id="btn-top-gem" type="button">
+            <span class="coin-dot">💎</span>
+            <span id="hud-gems">0</span>
+            <span class="plus-badge">+</span>
+          </button>
+        </div>
+        <div class="level-pill">
+          <span id="hud-level">سطح ۱</span>
+          <div class="xp-mini-track"><div id="hud-xp-fill" class="xp-mini-fill"></div></div>
+        </div>
+      </header>
+
+      <div class="menu-hero-header">
+        <button id="logo-debug-tap" class="brand-badge" type="button">
+          <span class="brand-title" data-i18n="gameTitle">پهلوان پرتاب</span>
+          <span class="brand-sub">Pahlevan Launch</span>
+        </button>
+        <div class="best-row">
+          <span class="stat-chip">🏆 <b id="menu-best">۰</b> متر</span>
+          <span class="stat-chip">🔥 <b id="menu-streak">۱</b> روز</span>
+          <button id="btn-remove-ads-chip" class="remove-ads-chip" type="button">🚫 حذف تبلیغات</button>
+        </div>
+      </div>
+
+      <div class="menu-spacer"></div>
+
+      <div class="menu-bottom-panel safe-bottom">
+        <div class="quick-side-row">
+          <button id="btn-daily" class="icon-action-btn" type="button">
+            <span class="badge-dot" id="dot-daily"></span>
+            <span>🎁</span>
+            <small data-i18n="daily">هدیه روزانه</small>
+          </button>
+          <button id="btn-play" class="btn-play-pulse" type="button">
+            <span class="play-icon">▶</span>
+            <span data-i18n="play">شروع بازی</span>
+          </button>
+          <button id="btn-wheel" class="icon-action-btn" type="button">
+            <span class="badge-dot" id="dot-wheel"></span>
+            <span>🎡</span>
+            <small data-i18n="wheel">چرخ شانس</small>
+          </button>
+        </div>
+
+        <nav class="menu-grid-nav">
+          <button class="nav-tile" data-nav="upgrades" type="button"><span>⚡</span><small data-i18n="upgrades">ارتقاها</small></button>
+          <button class="nav-tile" data-nav="skins" type="button"><span>🦸</span><small data-i18n="skins">پهلوانان</small></button>
+          <button class="nav-tile" data-nav="missions" type="button"><span class="badge-dot" id="dot-missions"></span><span>📜</span><small data-i18n="missions">ماموریت‌ها</small></button>
+          <button class="nav-tile" data-nav="shop" type="button"><span>🛒</span><small data-i18n="shop">فروشگاه</small></button>
+          <button class="nav-tile" data-nav="leaderboard" type="button"><span>🏅</span><small data-i18n="leaderboard">رتبه‌بندی</small></button>
+          <button class="nav-tile" data-nav="settings" type="button"><span>⚙️</span><small data-i18n="settings">تنظیمات</small></button>
+        </nav>
+      </div>
+    </div>
+
+    <!-- D) GAMEPLAY HUD -->
+    <div id="screen-hud" class="screen hud-layer">
+      <div class="hud-top safe-top">
+        <div class="hud-meters">
+          <div class="hud-dist-box">
+            <span id="play-dist">۰</span> <small>متر</small>
+          </div>
+          <div id="play-world-pill" class="world-pill">تخت جمشید سحر</div>
+        </div>
+        <div class="hud-right-group">
+          <div class="hud-coin-box">🪙 <span id="play-coins">۰</span></div>
+          <button id="btn-pause" class="hud-pause-btn" type="button" aria-label="Pause">⏸</button>
+        </div>
+      </div>
+
+      <div class="hud-sub-bar">
+        <div id="play-boosts" class="boost-feathers"></div>
+        <div id="play-combo-wrap" class="combo-pill hidden">
+          <span id="play-combo-text">x۲ کمبو!</span>
+          <div class="combo-bar-track"><div id="play-combo-bar" class="combo-bar-fill"></div></div>
+        </div>
+      </div>
+
+      <div id="aim-hint" class="aim-hint">منجنیق را بکش و رها کن! 🏹</div>
+      <div id="boost-hint" class="boost-hint hidden">برای پرش سیمرغ ضربه بزن! 🪶</div>
+    </div>
+
+    <!-- REVIVE MODAL (Once per run via Rewarded Ad) -->
+    <div id="modal-revive" class="screen overlay-dark">
+      <div class="modal-card revive-card">
+        <div class="revive-emoji">🪶✨</div>
+        <h2>کمک سیمرغ!</h2>
+        <p>فقط یک‌بار در این دست می‌تونی با تماشای ویدیو دوباره به آسمان پرتاب بشی!</p>
+        <div class="revive-timer-bar"><div id="revive-timer-fill" class="revive-timer-fill"></div></div>
+        <button id="btn-revive-watch" class="btn-primary full">🎬 تماشای ویدیو و ادامه</button>
+        <button id="btn-revive-skip" class="btn-ghost full">نه، همین کافی بود</button>
+      </div>
+    </div>
+
+    <!-- PAUSE MODAL -->
+    <div id="modal-pause" class="screen overlay-dark">
+      <div class="modal-card compact-modal">
+        <h2>توقف بازی</h2>
+        <button id="btn-resume" class="btn-primary full">▶ ادامه بازی</button>
+        <button id="btn-pause-restart" class="btn-secondary full">🔄 شروع مجدد</button>
+        <button id="btn-pause-sound" class="btn-secondary full">🔊 صدا: روشن</button>
+        <button id="btn-pause-home" class="btn-ghost full">🏠 بازگشت به خانه</button>
+      </div>
+    </div>
+
+    <!-- E) RESULT SCREEN -->
+    <div id="screen-result" class="screen overlay-dark">
+      <div class="modal-card result-card">
+        <div id="res-record-banner" class="record-banner hidden">🎉 رکورد جدید! 🎉</div>
+        <div id="res-stars" class="result-stars">⭐⭐⭐</div>
+        <h2 id="res-title" class="result-funny-title">سردار تخت جمشید</h2>
+        <div class="result-stats-grid">
+          <div class="res-stat">
+            <small>مسافت</small>
+            <strong id="res-dist">۰ متر</strong>
+          </div>
+          <div class="res-stat">
+            <small>بهترین رکورد</small>
+            <strong id="res-best">۰ متر</strong>
+          </div>
+          <div class="res-stat">
+            <small>بیشترین کمبو</small>
+            <strong id="res-combo">x۰</strong>
+          </div>
+          <div class="res-stat gold">
+            <small>دریک به دست آمده</small>
+            <strong id="res-coins">+۰</strong>
+          </div>
+        </div>
+
+        <button id="btn-result-double" class="btn-reward full">
+          🎬 دو برابر کن! (تماشای ویدیو)
+        </button>
+        <button id="btn-result-again" class="btn-primary full big-again">
+          🔄 دوباره!
+        </button>
+        <div class="result-sub-actions">
+          <button id="btn-result-home" class="btn-secondary">🏠 خانه</button>
+          <button id="btn-result-share" class="btn-secondary">📤 اشتراک‌گذاری</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SHARED SUB-SCREEN CONTAINER (Shop, Skins, Upgrades, Missions, Daily, Wheel, Leaderboard, Settings) -->
+    <div id="modal-panel" class="screen overlay-panel safe-top safe-bottom">
+      <div class="panel-header">
+        <h2 id="panel-title">عنوان</h2>
+        <button id="btn-panel-close" class="btn-close" type="button" aria-label="Close">✕</button>
+      </div>
+      <div id="panel-body" class="panel-body"></div>
+    </div>
+
+    <!-- PURCHASE CONFIRMATION MODAL (Fairness) -->
+    <div id="modal-confirm" class="screen overlay-dark">
+      <div class="modal-card compact-modal">
+        <h3 id="confirm-title">تأیید خرید</h3>
+        <p id="confirm-desc"></p>
+        <div class="confirm-actions">
+          <button id="btn-confirm-yes" class="btn-primary">تأیید و پرداخت</button>
+          <button id="btn-confirm-no" class="btn-ghost">انصراف</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MOCK AD OVERLAY (For offline testing before Tapsell/Adivery SDK wiring) -->
+    <div id="modal-mock-ad" class="screen overlay-dark">
+      <div class="modal-card compact-modal mock-ad-card">
+        <span class="ad-tag">تبلیغ آزمایشی (Mock Ad SDK)</span>
+        <h3 id="mock-ad-title">پخش ویدیو تبلیغاتی...</h3>
+        <div class="mock-ad-preview">🎥</div>
+        <p id="mock-ad-timer">۳ ثانیه باقی‌مانده</p>
+        <button id="btn-mock-ad-close" class="btn-primary full" disabled>در حال پخش...</button>
+      </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast" class="toast hidden"></div>
+  </div>
+
+  <script type="module" src="js/game.js"></script>
+</body>
+</html>
